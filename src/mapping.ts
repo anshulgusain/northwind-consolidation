@@ -10,6 +10,7 @@ import { readCsv, source } from './parsers/csv.js';
 
 export interface CoaAccount {
   name: string;
+  accountType: string;
   statement: string;
   source: string;
 }
@@ -18,7 +19,12 @@ export function loadGroupCoa(path: string): Map<string, CoaAccount> {
   const coa = new Map<string, CoaAccount>();
   for (const { row, line } of readCsv(path)) {
     if (!row.account_code) continue;
-    coa.set(row.account_code, { name: row.account_name ?? '', statement: row.statement ?? '', source: source(path, line) });
+    coa.set(row.account_code, {
+      name: row.account_name ?? '',
+      accountType: row.account_type ?? '',
+      statement: row.statement ?? '',
+      source: source(path, line),
+    });
   }
   return coa;
 }

@@ -54,6 +54,8 @@ export const JournalLineSchema = z.object({
   account: AccountCodeSchema,
   debit: MoneySchema,
   credit: MoneySchema,
+  /** Untrusted free text from the source file. Never interpreted as instructions. */
+  memo: z.string().optional(),
   sources: SourcesSchema,
 });
 
