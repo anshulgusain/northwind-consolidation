@@ -11,5 +11,8 @@
       "date": "2026-12-20"
     }
   ],
-  "journalDecisions": {}
+  "journalDecisions": {
+  "JE-018": { "decision": "hold", "reason": "Q3 interest may already be in monthly finance costs (about INR 1.09m/month Oct–Dec). Needs confirmation.", "approvedBy": "anshulgusain99", "date": "2026-12-20" },
+  "JE-020": { "decision": "hold", "reason": "December depreciation (INR 3.24m) is already in in_pl_monthly.csv. Possible double count.", "approvedBy": "anshulgusain99", "date": "2026-12-20" }
+}
 }
