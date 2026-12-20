@@ -1,0 +1,34 @@
+{
+  "name": "northwind-consolidation",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "vitest run",
+    "consolidate": "tsx src/consolidate.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anshulgusain/northwind-consolidation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/anshulgusain/northwind-consolidation/issues"
+  },
+  "homepage": "https://github.com/anshulgusain/northwind-consolidation#readme",
+  "private": true,
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "decimal.js": "^10.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
