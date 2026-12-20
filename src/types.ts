@@ -32,6 +32,10 @@ export const LineSchema = z
     /** Signed amount, debit positive. null when it cannot be determined (see nullReason). */
     amount: MoneySchema.nullable(),
     nullReason: z.string().min(1).optional(),
+    /** Optional raw detail kept from the source so nothing later steps need is dropped. */
+    costCentre: z.string().min(1).optional(),
+    txnCurrency: z.string().min(3).optional(),
+    txnAmount: MoneySchema.optional(),
     sources: SourcesSchema,
   })
   .refine((l) => l.amount !== null || l.nullReason !== undefined, {
