@@ -39,6 +39,10 @@ export const LineSchema = z
     costCentre: z.string().min(1).optional(),
     txnCurrency: z.string().min(3).optional(),
     txnAmount: MoneySchema.optional(),
+    /** Set by translation into the presentation currency (policy 2). */
+    translation: z
+      .object({ fromCurrency: z.string(), fromAmount: MoneySchema.nullable(), rate: MoneySchema, rateType: z.string() })
+      .optional(),
     sources: SourcesSchema,
   })
   .refine((l) => l.amount !== null || l.nullReason !== undefined, {
