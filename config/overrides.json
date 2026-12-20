@@ -7,7 +7,7 @@
       "expectedFrom": "4100",
       "to": "2300",
       "reason": "Deferred income is a liability (unearned revenue), not revenue. map_uk.csv maps it to 4100 Revenue.",
-      "approvedBy": "anshul",
+      "approvedBy": "anshulgusain99",
       "date": "2026-12-20"
     }
   ],
