@@ -32,6 +32,9 @@ export const LineSchema = z
     /** Signed amount, debit positive. null when it cannot be determined (see nullReason). */
     amount: MoneySchema.nullable(),
     nullReason: z.string().min(1).optional(),
+    /** Set by mapping: `code` becomes the group code; the entity's own code/name are kept here. */
+    localCode: z.string().min(1).optional(),
+    localName: z.string().optional(),
     /** Optional raw detail kept from the source so nothing later steps need is dropped. */
     costCentre: z.string().min(1).optional(),
     txnCurrency: z.string().min(3).optional(),
