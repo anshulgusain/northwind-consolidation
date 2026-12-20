@@ -60,6 +60,11 @@ describe('real trial balances', () => {
     const pm = find(lines, '0030')[0]!;
     expect(pm.code).toBe('0030');
     expect(pm.sources).toEqual(['tb_uk.csv:7']);
+        const dep = find(lines, '0031');
+    expect(dep).toHaveLength(1);
+    expect(dep[0]!.sources).toEqual(['tb_uk.csv:8']);
+    expect(dep[0]!.amount!.equals(-1060000)).toBe(true);
+    expect(lines.some((l) => l.code === '30' || l.code === '31')).toBe(false);
     const due = find(lines, '2150')[0]!;
     expect(due.txnCurrency).toBe('USD');
     expect(due.txnAmount!.equals('-629840.00')).toBe(true);
