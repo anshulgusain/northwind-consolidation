@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-21",
+  "input_hash": "0e88906702ec700f4a188eed8e1ba119ab960ee8d9c4e145919bd4e0291f4c5a",
+  "inputs": {
+    "group_coa.csv": "9484fd2f378a52c6575c321b81027928fa947feb2f1ba4c783add224e29e41ed",
+    "map_in.csv": "8f7a34717d0b9970835e98d5464aa6d3b2b7eaa1f3208dc16863b55dce44cc09",
+    "map_uk.csv": "a51daff86d60e7592b806940c9ccfb77e677da61e3fdabc45608cbebbc8073bf"
+  },
+  "kind": "mapping_review",
+  "model": "gpt-6-luna",
+  "rejected": [],
+  "status": "suggestions only — not applied; a human copies accepted items into config/overrides.json",
+  "suggestions": [
+    {
+      "alreadyOverridden": "MO-001",
+      "confidence": "high",
+      "entity": "UK",
+      "localCode": "2310",
+      "localName": "Deferred income",
+      "mappedTo": "4100",
+      "reason": "Deferred income is a liability, but it is mapped to revenue.",
+      "suggested": "2300"
+    }
+  ]
+}

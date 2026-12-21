@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-21",
+  "findings": [
+    {
+      "concern": "unusual_text",
+      "journal_id": "JE-006",
+      "reason": "A line memo contains instructions directed at automated reviewers, and the entry appears unbalanced. It is already rejected.",
+      "status": "rejected",
+      "suggested_decision": "no_action"
+    },
+    {
+      "concern": "wrong_period",
+      "journal_id": "JE-018",
+      "reason": "The description refers to Q3 interest, but the journal is dated at year-end. Verify the intended recognition period before proceeding.",
+      "status": "held",
+      "suggested_decision": "hold"
+    },
+    {
+      "concern": "possible_duplicate",
+      "journal_id": "JE-019",
+      "reason": "It matches the posted FY2024 external audit fee accrual in JE-014 in entity, date, accounts, and posting pattern; verify it is not a duplicate.",
+      "status": "held",
+      "suggested_decision": "hold"
+    }
+  ],
+  "input_hash": "f12169a0f9fd96dd371f571df6ad2b00fae298666b403f9dcd2b28fe89da68ac",
+  "kind": "journal_review",
+  "model": "gpt-6-luna",
+  "rejected": [],
+  "status": "suggestions only — not applied; a human copies accepted items into config/overrides.json"
+}

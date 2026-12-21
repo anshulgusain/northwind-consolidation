@@ -10,6 +10,8 @@ import { Decimal } from 'decimal.js';
 import { presentBalanceSheet, presentChangesInEquity } from '../src/outputs.js';
 
 const tmp = (p = 'out-') => mkdtempSync(join(tmpdir(), p));
+// Never read the developer's real config/ai/ (saved AI reviews would add issues): use an empty folder.
+const NO_AI = mkdtempSync(join(tmpdir(), 'no-ai-'));
 const read = (dir: string, f: string) => readFileSync(join(dir, f), 'utf8');
 
 const EXPECTED_CONTROL = {
@@ -38,7 +40,7 @@ const EXPECTED_CONTROL = {
 
 describe('consolidate end-to-end (real data)', () => {
   const dir = tmp();
-  const res = consolidate({ outDir: dir, quiet: true });
+  const res = consolidate({ outDir: dir, quiet: true, aiDir: NO_AI });
 
   it('exits 0 and writes exactly the 7 output files', () => {
     expect(res.failures).toEqual([]);
@@ -115,7 +117,7 @@ describe('consolidate end-to-end (real data)', () => {
 
   it('is byte-identical on a second run and has no timestamps', () => {
     const dir2 = tmp();
-    consolidate({ outDir: dir2, quiet: true });
+    consolidate({ outDir: dir2, quiet: true, aiDir: NO_AI });
     for (const f of OUTPUT_FILES) {
       expect(read(dir2, f)).toBe(read(dir, f));
       expect(read(dir, f)).not.toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/);
@@ -129,7 +131,7 @@ describe('consolidate failure handling', () => {
     writeFileSync(join(dir, 'issues.json'), '{"stale":true}\n');
     const prior = join(tmp('py-'), 'prior_year_group.csv');
     writeFileSync(prior, readFileSync('data/prior_year_group.csv', 'utf8').replace('12604747.93', '12604748.93'));
-    const res = consolidate({ outDir: dir, quiet: true, config: { ...DEFAULT_CONFIG, priorYearPath: prior } });
+    const res = consolidate({ outDir: dir, quiet: true, aiDir: NO_AI, config: { ...DEFAULT_CONFIG, priorYearPath: prior } });
     expect(res.exitCode).toBe(1);
     expect(res.failures.some((f) => f.message.includes('Check A'))).toBe(true);
     expect(readdirSync(dir)).toEqual([]);
