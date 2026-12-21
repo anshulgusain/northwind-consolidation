@@ -4,8 +4,9 @@
   "description": "",
   "scripts": {
     "test": "vitest run",
-    "consolidate": "tsx src/consolidate.ts",
-    "typecheck": "tsc --noEmit"
+    "consolidate": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "ai:review": "tsx src/ai/cli.ts"
   },
   "repository": {
     "type": "git",
@@ -23,6 +24,7 @@
   "dependencies": {
     "csv-parse": "^7.0.3",
     "decimal.js": "^10.6.0",
+    "openai": "^7.80.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

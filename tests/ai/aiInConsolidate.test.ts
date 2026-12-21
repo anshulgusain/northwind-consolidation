@@ -23,7 +23,7 @@ async function savedReviews(): Promise<string> {
   const aiDir = tmp('ai-');
   const issues = new IssuesLog();
   await reviewMappings({ client: new MockAiClient([MAPPING_REPLY], issues), mapPaths: DEFAULT_CONFIG.maps, coaPath: DEFAULT_CONFIG.coaPath, overridesPath: DEFAULT_CONFIG.overridesPath, outDir: aiDir, issues });
-  await reviewJournals({ client: new MockAiClient([JOURNAL_REPLY], issues), adjustmentsPath: DEFAULT_CONFIG.adjustmentsPath, summary: SUMMARY, outDir: aiDir, issues });
+  await reviewJournals({ client: new MockAiClient([JOURNAL_REPLY], issues), adjustmentsPath: DEFAULT_CONFIG.adjustmentsPath, inPlMonthlyPath: DEFAULT_CONFIG.inPlMonthlyPath, summary: SUMMARY, outDir: aiDir, issues });
   return aiDir;
 }
 

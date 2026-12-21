@@ -15,6 +15,6 @@ export async function refreshAiReviews(opts: {
 }): Promise<{ mapping: MappingReview; journals: JournalReview }> {
   const { client, config, aiDir, issues } = opts;
   const mapping = await reviewMappings({ client, mapPaths: config.maps, coaPath: config.coaPath, overridesPath: config.overridesPath, outDir: aiDir, issues });
-  const journals = await reviewJournals({ client, adjustmentsPath: config.adjustmentsPath, summary: opts.summary, outDir: aiDir, issues });
+  const journals = await reviewJournals({ client, adjustmentsPath: config.adjustmentsPath, inPlMonthlyPath: config.inPlMonthlyPath, summary: opts.summary, outDir: aiDir, issues });
   return { mapping, journals };
 }

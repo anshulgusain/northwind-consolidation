@@ -2,7 +2,6 @@ import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { z } from 'zod';
 import type { IssuesLog } from '../issues.js';
-import type { JournalSummary } from '../journals.js';
 import type { PipelineConfig } from '../pipeline.js';
 import { readCsv, source } from '../parsers/csv.js';
 import { mappingReviewInput, MappingSuggestionSchema } from './reviewMappings.js';
@@ -16,7 +15,7 @@ const MappingFile = z.object({
 });
 const JournalFile = z.object({
   kind: z.literal('journal_review'), ...Header,
-  findings: z.array(JournalFindingSchema.extend({ status: z.string() })),
+  findings: z.array(JournalFindingSchema.extend({ rules_status: z.string() })),
 });
 
 function load<T>(path: string, schema: z.ZodType<T>, issues: IssuesLog): T | null {
@@ -48,7 +47,7 @@ function header(kind: string, f: { model: string; date: string; input_hash: stri
  * Adds saved AI review results to the issues log as flagged suggestions. No API calls.
  * Only issues are added: nothing here can change a line, a figure or a decision.
  */
-export function addAiReviewIssues(opts: { aiDir: string; config: PipelineConfig; summary: JournalSummary; issues: IssuesLog }): void {
+export function addAiReviewIssues(opts: { aiDir: string; config: PipelineConfig; issues: IssuesLog }): void {
   const { aiDir, config, issues } = opts;
 
   const mPath = join(aiDir, 'mapping_review.json');
@@ -75,13 +74,13 @@ export function addAiReviewIssues(opts: { aiDir: string; config: PipelineConfig;
   const j = load(jPath, JournalFile, issues);
   if (j) {
     const file = basename(jPath);
-    header('journal_review', j, file, journalReviewInput({ adjustmentsPath: config.adjustmentsPath, summary: opts.summary }).input_hash, issues);
+    header('journal_review', j, file, journalReviewInput({ adjustmentsPath: config.adjustmentsPath, inPlMonthlyPath: config.inPlMonthlyPath }).input_hash, issues);
     for (const f of j.findings) {
       issues.flagged({
         code: 'AI_SUGGESTION',
-        message: `AI suggestion: ${f.journal_id} (${f.status}) ${f.concern.replace(/_/g, ' ')}; ${j.model} suggests ${f.suggested_decision.replace('_', ' ')}: ${f.reason} Not applied.`,
+        message: `AI suggestion: ${f.journal_id} (rules: ${f.rules_status}) ${f.concern.replace(/_/g, ' ')}; ${j.model} suggests ${f.suggested_decision.replace('_', ' ')}: ${f.reason} Not applied.`,
         sources: [`${basename(config.adjustmentsPath)}#${f.journal_id}`, file],
-        details: { kind: 'journal_review', model: j.model, date: j.date, concern: f.concern, suggested_decision: f.suggested_decision, reason: f.reason },
+        details: { kind: 'journal_review', model: j.model, date: j.date, concern: f.concern, suggested_decision: f.suggested_decision, reason: f.reason, rules_status: f.rules_status },
       });
     }
   }
