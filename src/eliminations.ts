@@ -146,12 +146,8 @@ export function buildEliminations(opts: EliminationOptions): { lines: Line[]; en
 const DATA_DIR = resolve(process.cwd(), 'data');
 const csvField = (s: string) => `"${s.replace(/"/g, '""')}"`;
 
-/** Writes output/eliminations.csv: entry_id, account, amount (2 dp), sources, reason. */
-export function writeEliminationsCsv(entries: EliminationEntry[], removedEquity: Line[], path = 'output/eliminations.csv'): string {
-  const target = resolve(path);
-  const rel = relative(DATA_DIR, target);
-  if (rel === '' || (!rel.startsWith('..') && !isAbsolute(rel))) throw new Error(`Refusing to write into data/: ${target}`);
-
+/** eliminations.csv content: entry_id, account, amount (2 dp), sources, reason. */
+export function eliminationsCsv(entries: EliminationEntry[], removedEquity: Line[]): string {
   const rows = [['entry_id', 'account', 'amount', 'sources', 'reason'].join(',')];
   for (const e of entries) {
     for (const l of e.lines) rows.push([e.id, l.code, l.amount!.toFixed(2), csvField(l.sources.join('; ')), csvField(e.reason)].join(','));
@@ -160,7 +156,15 @@ export function writeEliminationsCsv(entries: EliminationEntry[], removedEquity:
     const amt = l.amount === null ? 'unknown' : `${l.currency} ${l.amount.toFixed(2)}`;
     rows.push(['EQ', l.code, '', csvField(l.sources.join('; ')), csvField(`${l.entity} equity ${l.code} (${amt}) excluded; group equity comes from the rollforward`)].join(','));
   }
+  return rows.join('\n') + '\n';
+}
+
+/** Writes output/eliminations.csv. */
+export function writeEliminationsCsv(entries: EliminationEntry[], removedEquity: Line[], path = 'output/eliminations.csv'): string {
+  const target = resolve(path);
+  const rel = relative(DATA_DIR, target);
+  if (rel === '' || (!rel.startsWith('..') && !isAbsolute(rel))) throw new Error(`Refusing to write into data/: ${target}`);
   mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, rows.join('\n') + '\n', 'utf8');
+  writeFileSync(target, eliminationsCsv(entries, removedEquity), 'utf8');
   return target;
 }

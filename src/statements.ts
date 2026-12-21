@@ -80,7 +80,8 @@ const sum = (ls: Line[]) => ls.reduce((t, l) => t.plus(l.amount!), ZERO);
 const isPl = (l: Line) => /^[4-8]/.test(l.code);
 const isBs = (l: Line) => /^[12]/.test(l.code);
 
-class StatementsError extends Error {}
+/** Thrown when Check A/B fails or a required input is missing; the issue is logged first. */
+export class StatementsError extends Error {}
 
 // ---------- build ----------
 
